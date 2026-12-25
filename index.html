@@ -1,0 +1,780 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reema Jasmine | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #080811;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+:root {
+    --purple: #a855f7;
+    --light-purple: #c084fc;
+    --dark: #080811;
+    --card: #141321;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+section {
+    padding: 100px 9%;
+    scroll-margin-top: 75px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 50px;
+}
+
+.section-title span {
+    color: var(--purple);
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 18px 9%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(8,8,17,.92);
+    backdrop-filter: blur(12px);
+    z-index: 1000;
+    border-bottom: 1px solid #28203b;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--light-purple);
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    font-size: 13px;
+    color: #ddd;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--light-purple);
+}
+
+.menu-btn {
+    display: none;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    padding-top: 130px;
+}
+
+.home-content {
+    max-width: 600px;
+}
+
+.home-content h3 {
+    font-size: 22px;
+    color: #ccc;
+}
+
+.home-content h1 {
+    font-size: clamp(38px, 6vw, 62px);
+    margin: 12px 0;
+    line-height: 1.2;
+}
+
+.home-content h1 span {
+    color: var(--purple);
+    text-shadow: 0 0 25px #a855f766;
+}
+
+.home-content h2 {
+    color: var(--light-purple);
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+.home-content p {
+    color: #aaa;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: linear-gradient(90deg,#9333ea,#c084fc);
+    padding: 13px 27px;
+    border-radius: 30px;
+    font-weight: 600;
+    color: white;
+    box-shadow: 0 0 20px #a855f744;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 30px #a855f7aa;
+}
+
+.profile {
+    width: 310px;
+    height: 310px;
+    border-radius: 50%;
+    padding: 8px;
+    background: linear-gradient(135deg,#9333ea,#e879f9,#6d28d9);
+    box-shadow: 0 0 45px #a855f755;
+    animation: float 4s ease-in-out infinite;
+}
+
+.profile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #080811;
+}
+
+@keyframes float {
+    50% { transform: translateY(-15px); }
+}
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+    color: #aaa;
+    line-height: 2;
+}
+
+.about-content strong {
+    color: var(--light-purple);
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+    margin-top: 45px;
+}
+
+.stat-card, .card {
+    background: var(--card);
+    border: 1px solid #302044;
+    padding: 28px;
+    border-radius: 18px;
+    text-align: center;
+    transition: .3s;
+}
+
+.stat-card:hover, .card:hover {
+    transform: translateY(-8px);
+    border-color: var(--purple);
+    box-shadow: 0 0 25px #a855f722;
+}
+
+.stat-card h2 {
+    font-size: 35px;
+    color: var(--light-purple);
+}
+
+.stat-card p {
+    color: #aaa;
+    font-size: 14px;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 30px;
+}
+
+.skill {
+    background: var(--card);
+    padding: 22px;
+    border-radius: 15px;
+    border: 1px solid #302044;
+}
+
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.skill-info span:last-child {
+    color: var(--light-purple);
+}
+
+.progress {
+    height: 9px;
+    background: #292536;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg,#7e22ce,#c084fc);
+    border-radius: 20px;
+    transition: width 1.8s ease;
+    box-shadow: 0 0 12px #a855f7;
+}
+
+.projects-grid, .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 25px;
+}
+
+.card {
+    text-align: left;
+}
+
+.card .icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: var(--light-purple);
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #aaa;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.tags {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tags span {
+    background: #302044;
+    color: #d8b4fe;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.timeline {
+    max-width: 750px;
+    margin: auto;
+    border-left: 2px solid var(--purple);
+    padding-left: 30px;
+}
+
+.timeline-item {
+    position: relative;
+    background: var(--card);
+    border: 1px solid #302044;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 15px;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -39px;
+    top: 28px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--light-purple);
+    box-shadow: 0 0 15px var(--purple);
+}
+
+.timeline-item h3 {
+    color: var(--light-purple);
+}
+
+.timeline-item p {
+    color: #aaa;
+    margin-top: 8px;
+}
+
+.cert-card {
+    background: var(--card);
+    border: 1px solid #302044;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.cert-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+.cert-card h3 {
+    color: var(--light-purple);
+    margin-bottom: 8px;
+}
+
+.cert-card p {
+    color: #aaa;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.contact-content {
+    text-align: center;
+    color: #aaa;
+    line-height: 2;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.contact-links a {
+    border: 1px solid var(--purple);
+    padding: 10px 20px;
+    border-radius: 25px;
+    transition: .3s;
+}
+
+.contact-links a:hover {
+    background: var(--purple);
+}
+
+footer {
+    padding: 25px;
+    text-align: center;
+    color: #888;
+    border-top: 1px solid #302044;
+    font-size: 13px;
+}
+
+#topBtn {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background: var(--purple);
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    display: none;
+    box-shadow: 0 0 20px #a855f777;
+    z-index: 999;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: .8s;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width:900px) {
+    header { padding: 16px 5%; }
+    section { padding: 85px 6%; }
+    nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        right: 5%;
+        background: #171426;
+        flex-direction: column;
+        padding: 25px;
+        border-radius: 12px;
+        border: 1px solid #302044;
+    }
+    nav.active { display: flex; }
+    .menu-btn { display: block; }
+    .home {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+    .profile { width: 240px; height: 240px; }
+}
+
+@media(max-width:600px) {
+    .stats, .skills-grid, .projects-grid, .cert-grid {
+        grid-template-columns: 1fr;
+    }
+    .section-title { font-size: 28px; }
+    .home-content h1 { font-size: 40px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Reema.</div>
+
+    <nav id="navbar">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+</header>
+
+<section class="home" id="home">
+    <div class="home-content reveal">
+        <h3>Hello, I'm</h3>
+        <h1>Reema <span>Jasmine</span></h1>
+        <h2>Aspiring Software Developer</h2>
+        <p>
+            M.Sc. Computer Science student passionate about
+            Full Stack Development, Python and modern technologies.
+            I enjoy learning new skills and building real-world projects.
+        </p>
+        <a href="#contact" class="btn">Let's Work Together ↗</a>
+    </div>
+
+    <div class="profile reveal">
+        <img src="images/profile.jpg" alt="Reema Jasmine">
+    </div>
+</section>
+
+<section id="about">
+    <h2 class="section-title">About <span>Me</span></h2>
+
+    <div class="about-content reveal">
+        <p>
+            I am currently pursuing <strong>M.Sc. Computer Science</strong>
+            at St. Joseph's College. I completed my BCA at
+            <strong>Holy Cross College (2022–2025)</strong>.
+            I am interested in software development and continuously
+            improving my technical knowledge through practical projects.
+            My interests include Python, Django, MySQL and AI & ML.
+        </p>
+
+        <div class="stats">
+            <div class="stat-card">
+                <h2 class="counter" data-target="1">0</h2>
+                <p>Featured Project</p>
+            </div>
+            <div class="stat-card">
+                <h2 class="counter" data-target="2">0</h2>
+                <p>Academic Degrees</p>
+            </div>
+            <div class="stat-card">
+                <h2 class="counter" data-target="1">0</h2>
+                <p>NPTEL Certification</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="skills">
+    <h2 class="section-title">My <span>Skills</span></h2>
+
+    <div class="skills-grid">
+
+        <div class="skill reveal">
+            <div class="skill-info"><span>HTML</span><span>80%</span></div>
+            <div class="progress"><div class="progress-bar" data-width="80%"></div></div>
+        </div>
+
+        <div class="skill reveal">
+            <div class="skill-info"><span>CSS</span><span>75%</span></div>
+            <div class="progress"><div class="progress-bar" data-width="75%"></div></div>
+        </div>
+
+        <div class="skill reveal">
+            <div class="skill-info"><span>Python</span><span>45%</span></div>
+            <div class="progress"><div class="progress-bar" data-width="45%"></div></div>
+        </div>
+
+        <div class="skill reveal">
+            <div class="skill-info"><span>Django</span><span>60%</span></div>
+            <div class="progress"><div class="progress-bar" data-width="60%"></div></div>
+        </div>
+
+        <div class="skill reveal">
+            <div class="skill-info"><span>MySQL</span><span>65%</span></div>
+            <div class="progress"><div class="progress-bar" data-width="65%"></div></div>
+        </div>
+
+        <div class="skill reveal">
+            <div class="skill-info"><span>JavaScript</span><span>30%</span></div>
+            <div class="progress"><div class="progress-bar" data-width="30%"></div></div>
+        </div>
+
+    </div>
+</section>
+
+<section id="projects">
+    <h2 class="section-title">My <span>Projects</span></h2>
+
+    <div class="projects-grid">
+
+        <div class="card reveal">
+            <div class="icon">🏢</div>
+            <h3>Company ERP Management System</h3>
+            <p>
+                A web-based ERP application designed to manage
+                employees, attendance, leave requests, payroll
+                and company projects through a centralized system.
+            </p>
+            <div class="tags">
+                <span>Python</span>
+                <span>Django</span>
+                <span>MySQL</span>
+                <span>HTML</span>
+                <span>CSS</span>
+            </div>
+        </div>
+
+        <div class="card reveal">
+            <div class="icon">🤖</div>
+            <h3>AI & ML Learning</h3>
+            <p>
+                Exploring Artificial Intelligence and Machine Learning
+                concepts, Python libraries and practical applications
+                to strengthen my development skills.
+            </p>
+            <div class="tags">
+                <span>Python</span>
+                <span>AI</span>
+                <span>Machine Learning</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="education">
+    <h2 class="section-title">My <span>Education</span></h2>
+
+    <div class="timeline">
+
+        <div class="timeline-item reveal">
+            <h3>M.Sc. Computer Science</h3>
+            <p>St. Joseph's College</p>
+            <p>Currently Pursuing</p>
+        </div>
+
+        <div class="timeline-item reveal">
+            <h3>Bachelor of Computer Applications (BCA)</h3>
+            <p>Holy Cross College</p>
+            <p>2022 – 2025</p>
+        </div>
+
+    </div>
+</section>
+
+
+
+<section id="certificates">
+    <h2 class="section-title">My <span>Certifications</span></h2>
+
+    <div class="cert-grid">
+
+        <div class="cert-card reveal">
+            <div class="icon">🐍</div>
+            <h3>Swayam – Python for Data Science</h3>
+            <p>Python and Data Science</p>
+            <a href="images/swayam.jpg" target="_blank" class="btn">
+                View Certificate
+            </a>
+        </div>
+
+        <div class="cert-card reveal">
+            <div class="icon">🌐</div>
+            <h3>Implant Training – Web Development</h3>
+            <p>Web Development Training</p>
+            <a href="images/implant.jpg" target="_blank" class="btn">
+                View Certificate
+            </a>
+        </div>
+
+        <div class="cert-card reveal">
+            <div class="icon">💡</div>
+            <h3>Futuristic Trends in Computational Science</h3>
+            <p>ICFTCS 2023–24</p>
+            <a href="images/icftcs.jpg" target="_blank" class="btn">
+                View Certificate
+            </a>
+        </div>
+
+        <div class="cert-card reveal">
+            <div class="icon">🎓</div>
+            <h3>NPTEL – Campus Recruitment Training</h3>
+            <p>Score: 62.5%</p>
+            <a href="images/nptel.jpg" target="_blank" class="btn">
+                View Certificate
+            </a>
+        </div>
+
+
+        <div class="cert-card reveal">
+              <div class="icon">🏅</div>
+              <h3>PMKVY Certification</h3>
+              <p>Pradhan Mantri Kaushal Vikas Yojana</p>
+              <a href="images/pmkvy.jpg" target="_blank" class="btn">
+                  View Certificate
+              </a>
+        </div>
+
+    </div>
+</section>
+
+
+<section id="contact">
+    <h2 class="section-title">Let's <span>Connect</span></h2>
+
+    <div class="contact-content reveal">
+        <p>Have an opportunity or project idea? Feel free to connect with me.</p>
+
+        <div class="contact-links">
+            <a href="mailto:reemaaaki10@gmail.com">Email</a>
+            <a href="https://www.linkedin.com/in/reema-jasmine-6a7a85363?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank">LinkedIn</a>
+            <a href="https://github.com/reemaaaki10-ai-project" target="_blank">GitHub</a>
+        </div>
+
+        <a href="resume.pdf" download class="btn">Download Resume ↓</a>
+    </div>
+</section>
+
+<footer>
+    <p>© <span id="year"></span> Reema Jasmine. All Rights Reserved.</p>
+    <p>Designed with 💜 and passion.</p>
+</footer>
+
+<button id="topBtn" onclick="scrollToTop()">↑</button>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navbar").classList.toggle("active");
+}
+
+document.querySelectorAll("nav a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navbar").classList.remove("active");
+    });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const topBtn = document.getElementById("topBtn");
+
+window.addEventListener("scroll", () => {
+    topBtn.style.display = window.scrollY > 300 ? "block" : "none";
+});
+
+function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// Reveal animations
+const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+        }
+    });
+}, { threshold: 0.15 });
+
+document.querySelectorAll(".reveal").forEach(item => {
+    revealObserver.observe(item);
+});
+
+// Animated skill bars
+const skillObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const bar = entry.target;
+            bar.style.width = bar.dataset.width;
+            skillObserver.unobserve(bar);
+        }
+    });
+}, { threshold: 0.5 });
+
+document.querySelectorAll(".progress-bar").forEach(bar => {
+    skillObserver.observe(bar);
+});
+
+// Animated statistics
+const counterObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const counter = entry.target;
+            const target = Number(counter.dataset.target);
+            let current = 0;
+            const increment = Math.max(1, Math.ceil(target / 40));
+
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                counter.textContent = current;
+            }, 35);
+
+            counterObserver.unobserve(counter);
+        }
+    });
+}, { threshold: 0.7 });
+
+document.querySelectorAll(".counter").forEach(counter => {
+    counterObserver.observe(counter);
+});
+</script>
+
+</body>
+</html>
